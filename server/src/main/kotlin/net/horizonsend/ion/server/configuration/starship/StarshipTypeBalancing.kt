@@ -1130,11 +1130,11 @@ data class NewStarshipBalancing(
 			maxSneakFlyAccel = 2,
 			interdictionRange = 850,
 			jumpStrength = 2.0,
-			warmupTime = 15,
+			warmupTime = 12,
 			wellStrength = 1.0,
 			hyperspaceRangeMultiplier = 1.8,
 			shieldPowerMultiplier = 1.25,
-			cruiseSpeedMultiplier = 0.80,
+			cruiseSpeedMultiplier = 0.85,
 			requiredMultiblocks = listOf(
 				RequiredSubsystemInfo(
 					MediumReactorSubsystem::class.java,
