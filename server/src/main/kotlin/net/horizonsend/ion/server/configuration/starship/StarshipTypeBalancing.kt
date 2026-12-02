@@ -753,6 +753,8 @@ data class NewStarshipBalancing(
 					"Assault Gunships require a mini reactor to pilot!"
 				)),
 			weaponOverrides = listOf(
+				LaserCannonBalancing(fireRestrictions = FireRestrictions(canFire = false)),
+				PlasmaCannonBalancing(fireRestrictions = FireRestrictions(canFire = false)),
 				PulseCannonBalancing(fireRestrictions = FireRestrictions(canFire = false)),
 				HeavyLaserBalancing(fireRestrictions = FireRestrictions(canFire = false)),
 				TorpedoBalancing(fireRestrictions = FireRestrictions(canFire = false)),
@@ -933,6 +935,8 @@ data class NewStarshipBalancing(
 				),
 				PulseCannonBalancing(fireRestrictions = FireRestrictions(canFire = false, minBlockCount = 1000, maxBlockCount = 4000)),
 				TorpedoBalancing(fireRestrictions = FireRestrictions(canFire = false)),
+				LaserCannonBalancing(fireRestrictions = FireRestrictions(canFire = false)),
+				PlasmaCannonBalancing(fireRestrictions = FireRestrictions(canFire = false)),
 				WebifierBalancing(fireRestrictions = FireRestrictions(canFire = true), maxPerShot = 1),
 				ArtilleryBalancing(fireRestrictions = FireRestrictions(canFire = true), maxPerShot = 1),
 				AdvancedProbeBalancing(fireRestrictions = FireRestrictions(canFire = true)),
@@ -985,6 +989,8 @@ data class NewStarshipBalancing(
 					fireRestrictions = FireRestrictions(canFire = true, minBlockCount = 3400),
 					boostChargeNanos = TimeUnit.SECONDS.toNanos(7)
 				),
+				LaserCannonBalancing(fireRestrictions = FireRestrictions(canFire = false)),
+				PlasmaCannonBalancing(fireRestrictions = FireRestrictions(canFire = false)),
 				PulseCannonBalancing(fireRestrictions = FireRestrictions(canFire = false, minBlockCount = 1000, maxBlockCount = 4000)),
 				TorpedoBalancing(fireRestrictions = FireRestrictions(canFire = false)),
 				GaussCannonBalancing(fireRestrictions = FireRestrictions(canFire = true), maxPerShot = 3),
@@ -1047,6 +1053,8 @@ data class NewStarshipBalancing(
 				)))
 			),
 			weaponOverrides = listOf(
+				LaserCannonBalancing(fireRestrictions = FireRestrictions(canFire = false)),
+				PlasmaCannonBalancing(fireRestrictions = FireRestrictions(canFire = false)),
 				PulseCannonBalancing(fireRestrictions = FireRestrictions(canFire = false, minBlockCount = 1000, maxBlockCount = 4000)),
 				TorpedoBalancing(fireRestrictions = FireRestrictions(canFire = false)),
 				PhaserBalancing(fireRestrictions = FireRestrictions(canFire = false)),
@@ -1070,6 +1078,15 @@ data class NewStarshipBalancing(
 				),
 				IncompatibleSubsystemInfo(
 					NeutralizerWeaponSubsystem::class.java,
+					"Logistics ships cannot have weapons!"
+				),
+				IncompatibleSubsystemInfo(
+					LaserCannonWeaponSubsystem::class.java
+					"Logistics ships cannot have weapons!"
+				),
+				),
+				IncompatibleSubsystemInfo(
+					PlasmaCannonWeaponSubsystem::class.java
 					"Logistics ships cannot have weapons!"
 				),
 				IncompatibleSubsystemInfo(
@@ -1147,6 +1164,8 @@ data class NewStarshipBalancing(
 					"Assault Frigates require a fuel tank to pilot!"
 				)),
 			weaponOverrides = listOf(
+				LaserCannonBalancing(fireRestrictions = FireRestrictions(canFire = false)),
+				PlasmaCannonBalancing(fireRestrictions = FireRestrictions(canFire = false)),
 				HeavyTurretBalancing(fireRestrictions = FireRestrictions(canFire = false)),
 				NeutralizerBalancing(fireRestrictions = FireRestrictions(canFire = true), maxPerShot = 3, firePowerConsumption = 17500),
 				GaussCannonBalancing(fireRestrictions = FireRestrictions(canFire = true), maxPerShot = 4, firePowerConsumption = 1850),
@@ -1193,6 +1212,8 @@ data class NewStarshipBalancing(
 					"Black Ops Frigates require a fuel tank to pilot!"
 				)),
 			weaponOverrides = listOf(
+				LaserCannonBalancing(fireRestrictions = FireRestrictions(canFire = false)),
+				PlasmaCannonBalancing(fireRestrictions = FireRestrictions(canFire = false)),
 				NeutralizerBalancing(fireRestrictions = FireRestrictions(canFire = true), maxPerShot = 2),
 				HeavyTurretBalancing(
 					fireRestrictions = FireRestrictions(
@@ -1259,6 +1280,8 @@ data class NewStarshipBalancing(
 					"Missile Frigates require a fuel tank to pilot!"
 				)),
 			weaponOverrides = listOf(
+				LaserCannonBalancing(fireRestrictions = FireRestrictions(canFire = false)),
+				PlasmaCannonBalancing(fireRestrictions = FireRestrictions(canFire = false)),
 				ArsenalRocketBalancing(fireRestrictions = FireRestrictions(canFire = true), maxPerShot = 2, firePowerConsumption = 28500),
 				LightMissileLauncherBalancing(fireRestrictions = FireRestrictions(canFire = true), maxPerShot = 4,),
 				RapidHeavyMissileLauncherBalancing(fireRestrictions = FireRestrictions(canFire = false), maxPerShot = 2),
@@ -1374,6 +1397,8 @@ data class NewStarshipBalancing(
 				)
 			),
 			weaponOverrides = listOf(
+				LaserCannonBalancing(fireRestrictions = FireRestrictions(canFire = false)),
+				PlasmaCannonBalancing(fireRestrictions = FireRestrictions(canFire = false)),
 				NeutralizerBalancing(fireRestrictions = FireRestrictions(canFire = true), maxPerShot = 3),
 				HeavyNeutralizerBalancing(fireRestrictions = FireRestrictions(canFire = true), maxPerShot = 3),
 				AssaultTurretBalancing(fireRestrictions = FireRestrictions(canFire = true, minBlockCount = 9750, ), maxPerShot = 5,),
@@ -1535,6 +1560,10 @@ data class NewStarshipBalancing(
 					"Logistics ships cannot have weapons!"
 				),
 				IncompatibleSubsystemInfo(
+					LaserCannonWeaponSubsystem::class.java
+					"Logistics ships cannot have weapons!"
+				),
+				IncompatibleSubsystemInfo(
 					TriTurretWeaponSubsystem::class.java,
 					"Logistics ships cannot have weapons!"
 				)
@@ -1559,6 +1588,8 @@ data class NewStarshipBalancing(
 			shieldPowerMultiplier = 0.95,
 			shieldRegenMultiplier = 0.8,
 			weaponOverrides = listOf(
+				LaserCannonBalancing(fireRestrictions = FireRestrictions(canFire = false)),
+				PlasmaCannonBalancing(fireRestrictions = FireRestrictions(canFire = false)),
 				IonTurretBalancing(fireRestrictions = FireRestrictions(canFire = false)),
 				HeavyTurretBalancing(fireRestrictions = FireRestrictions(canFire = false)),
 				ArsenalRocketBalancing(fireRestrictions = FireRestrictions(canFire = true), maxPerShot = 4, firePowerConsumption = 18000),
@@ -1669,6 +1700,8 @@ data class NewStarshipBalancing(
 			cruiseSpeedMultiplier = 1.05,
 			shieldPowerMultiplier = 1.90,
 			weaponOverrides = listOf(
+				LaserCannonBalancing(fireRestrictions = FireRestrictions(canFire = false)),
+				PlasmaCannonBalancing(fireRestrictions = FireRestrictions(canFire = false)),
 				QuadTurretBalancing(fireRestrictions = FireRestrictions(canFire = false, minBlockCount = 17500)),
 				TriTurretBalancing(
 					fireRestrictions = FireRestrictions(canFire = true),
