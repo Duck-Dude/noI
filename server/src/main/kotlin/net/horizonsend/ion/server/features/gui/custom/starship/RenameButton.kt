@@ -116,8 +116,8 @@ class RenameButton(val main: StarshipComputerMenu) : AbstractItem() {
 			val serialized = restrictedMiniMessageSerializer.deserializeOrNull(newName) ?: return false
 
 			val length = serialized.plainText().length
-			if (length > 24 || length < 3) {
-				player.userError("Ship names must be less between 3 and 24 characters long!")
+			if (length > 48 || length < 3) {
+				player.userError("Ship names must be less between 3 and 48 characters long!")
 				return false
 			}
 
